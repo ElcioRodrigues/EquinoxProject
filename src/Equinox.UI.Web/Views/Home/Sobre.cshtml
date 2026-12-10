@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Sobre";
+}
+
+<h1>Sobre o Equinox</h1>
+<p class="lead">
+    O Equinox é um projeto de referência em ASP.NET que mostra, num cadastro de clientes,
+    como organizar uma aplicação em camadas com DDD, CQRS e Event Sourcing.
+</p>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3 mb-md-0">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Cadastro de clientes</h5>
+                <p class="card-text">
+                    Listar, ver detalhes, cadastrar, editar e remover clientes. As regras de negócio,
+                    como e-mail único, ficam no domínio, e os dados passam por validação antes de serem salvos.
+                </p>
+                <a class="card-link" asp-area="" asp-controller="Customer" asp-action="Index">Ver a lista de clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3 mb-md-0">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Histórico de alterações</h5>
+                <p class="card-text">
+                    Cada cadastro, alteração e remoção vira um evento gravado (Event Sourcing).
+                    Na lista de clientes, o botão de histórico mostra quem mudou o quê e quando.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Login e permissões</h5>
+                <p class="card-text">
+                    O ASP.NET Identity cuida do registro e do login. Ver clientes exige estar logado;
+                    cadastrar, editar e remover exigem permissões específicas.
+                </p>
+                <a class="card-link" asp-area="Identity" asp-page="/Account/Login">Ir para o login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2>API</h2>
+        <p>
+            Os mesmos casos de uso do site estão disponíveis numa API REST (projeto
+            <code>Equinox.Services.Api</code>), com autenticação por token JWT e documentação no Swagger.
+        </p>
+    </div>
+    <div class="col-md-6">
+        <h2>Como é organizado</h2>
+        <ul>
+            <li>Camadas separadas: interface, aplicação, domínio e infraestrutura</li>
+            <li>Comandos e eventos trafegam pelo MediatR (CQRS)</li>
+            <li>Validações com FluentValidation e mapeamento com AutoMapper</li>
+            <li>Persistência com EF Core</li>
+        </ul>
+    </div>
+</div>
